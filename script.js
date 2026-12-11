@@ -13,6 +13,19 @@ const inputCurso = document.getElementById("curso")
 formulario.addEventListener("submit", async (event) =>{
     event.preventDefault()
 
+    if (nombre.value.trim() === "") {
+        alert("⚠️ Te faltó escribir tu nombre")
+        return
+    }
+    if (correo.value.trim() === "") {
+        alert("⚠️ Te faltó escribir tu correo")
+        return
+    }
+    if (telefono.value.trim() === "") {
+        alert("⚠️ Te faltó escribir tu teléfono")
+        return
+    }
+
     const { status,error } = await supabaseClient.from('inscripciones')
     .insert({
         nombre: nombre.value,
